@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211c2b">
+<title>홈파티 메뉴 주문</title>
+<style>
+:root{--bg:#211c2b;--cream:#fff0cf;--green:#08a34b;--brown:#725b3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#241f28}
+main{max-width:720px;margin:0 auto;padding:22px 15px 42px}
+header{color:var(--cream);padding:10px 5px 22px}
+header .eyebrow{font-size:14px;opacity:.85}
+h1{font-size:26px;margin:8px 0}
+header p{margin:0;color:#d5c5a6;font-size:14px;line-height:1.5}
+.menu-list{display:grid;gap:16px}
+.menu-card{background:var(--cream);border-radius:23px;padding:22px 20px;min-height:170px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.menu-name{font-size:20px;font-weight:800;line-height:1.4}
+.menu-jp{margin-top:7px;color:#8b7658;font-size:15px}
+.status{background:#efdfbd;color:#5b4931;border-radius:22px;padding:7px 11px;font-size:13px;white-space:nowrap}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.qty-label{font-weight:700;color:var(--brown)}
+.controls{display:flex;align-items:center;gap:14px}
+.qty{min-width:22px;text-align:center;font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}
+.qty-btn{width:58px;height:58px;border-radius:50%;border:1px solid #e5d6b7;background:#fff7e7;color:#766448;font-size:29px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.qty-btn.plus{background:var(--green);border-color:var(--green);color:white}
+.qty-btn:active{transform:scale(.94)}
+.qty-btn:disabled{opacity:.35;cursor:default}
+.panel{background:var(--cream);border-radius:23px;padding:21px;margin-top:18px}
+.panel h2{font-size:21px;margin:0 0 16px;color:#4c3520}
+label{display:block;font-size:14px;font-weight:700;color:var(--brown);margin:13px 0 7px}
+input,textarea{width:100%;border:1px solid #e2d1ad;border-radius:12px;padding:13px;background:#fff8e9;font:inherit;font-size:16px;color:#241f28}
+textarea{min-height:76px;resize:vertical}
+.summary-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eadbbd}
+.empty{font-size:14px;color:#8b7658}
+.total{display:flex;justify-content:space-between;align-items:center;padding-top:15px;font-size:18px;font-weight:800}
+.action{width:100%;border:0;border-radius:15px;background:var(--green);color:white;font-size:18px;font-weight:800;padding:17px;margin-top:18px;cursor:pointer;touch-action:manipulation}
+.reset{width:100%;border:1px solid #d7c39d;border-radius:14px;background:transparent;color:#6e5737;padding:14px;margin-top:10px;font-size:15px;cursor:pointer}
+.receipt{display:none;margin-top:15px;padding:15px;background:#fff8e9;border-radius:13px;white-space:pre-line;line-height:1.75}
+footer{color:#d5c5a6;font-size:12px;line-height:1.6;text-align:center;margin:20px 8px}
+@media(max-width:390px){.menu-card{padding:20px 17px}.menu-name{font-size:19px}.controls{gap:11px}.qty-btn{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">🍵 홈파티 주문서</div>
+  <h1>메뉴를 선택하세요</h1>
+  <p>원하는 메뉴의 초록색 + 버튼을 눌러 수량을 선택해 주세요.</p>
+</header>
+
+<section class="menu-list" id="menuList">
+  <article class="menu-card" data-name="말차 티">
+    <div class="card-top"><div><div class="menu-name">말차 티</div><div class="menu-jp">抹茶ティー</div></div><span class="status">미선택</span></div>
+    <div class="card-bottom"><span class="qty-label">수량</span><div class="controls"><button type="button" class="qty-btn minus" aria-label="말차 티 수량 줄이기">−</button><span class="qty">0</span><button type="button" class="qty-btn plus" aria-label="말차 티 수량 늘리기">+</button></div></div>
+  </article>
+  <article class="menu-card" data-name="소고기 얇은 구이 + 파소금">
+    <div class="card-top"><div><div class="menu-name">소고기 얇은 구이 + 파소금</div><div class="menu-jp">牛肉の薄切り ＋ ねぎ塩</div></div><span class="status">미선택</span></div>
+    <div class="card-bottom"><span class="qty-label">수량</span><div class="controls"><button type="button" class="qty-btn minus" aria-label="소고기 수량 줄이기">−</button><span class="qty">0</span><button type="button" class="qty-btn plus" aria-label="소고기 수량 늘리기">+</button></div></div>
+  </article>
+  <article class="menu-card" data-name="오뎅탕">
+    <div class="card-top"><div><div class="menu-name">오뎅탕</div><div class="menu-jp">おでん鍋</div></div><span class="status">미선택</span></div>
+    <div class="card-bottom"><span class="qty-label">수량</span><div class="controls"><button type="button" class="qty-btn minus" aria-label="오뎅탕 수량 줄이기">−</button><span class="qty">0</span><button type="button" class="qty-btn plus" aria-label="오뎅탕 수량 늘리기">+</button></div></div>
+  </article>
+  <article class="menu-card" data-name="아카토바">
+    <div class="card-top"><div><div class="menu-name">아카토바</div><div class="menu-jp">赤兎馬</div></div><span class="status">미선택</span></div>
+    <div class="card-bottom"><span class="qty-label">수량</span><div class="controls"><button type="button" class="qty-btn minus" aria-label="아카토바 수량 줄이기">−</button><span class="qty">0</span><button type="button" class="qty-btn plus" aria-label="아카토바 수량 늘리기">+</button></div></div>
+  </article>
+  <article class="menu-card" data-name="맥주">
+    <div class="card-top"><div><div class="menu-name">맥주</div><div class="menu-jp">ビール</div></div><span class="status">미선택</span></div>
+    <div class="card-bottom"><span class="qty-label">수량</span><div class="controls"><button type="button" class="qty-btn minus" aria-label="맥주 수량 줄이기">−</button><span class="qty">0</span><button type="button" class="qty-btn plus" aria-label="맥주 수량 늘리기">+</button></div></div>
+  </article>
+  <article class="menu-card" data-name="하이볼">
+    <div class="card-top"><div><div class="menu-name">하이볼</div><div class="menu-jp">ハイボール</div></div><span class="status">미선택</span></div>
+    <div class="card-bottom"><span class="qty-label">수량</span><div class="controls"><button type="button" class="qty-btn minus" aria-label="하이볼 수량 줄이기">−</button><span class="qty">0</span><button type="button" class="qty-btn plus" aria-label="하이볼 수량 늘리기">+</button></div></div>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>주문자 정보</h2>
+  <label for="guest">이름</label><input id="guest" type="text" placeholder="이름을 입력해 주세요">
+  <label for="memo">요청사항 (선택)</label><textarea id="memo" placeholder="요청사항을 적어 주세요."></textarea>
+</section>
+
+<section class="panel">
+  <h2>🛒 주문 내역</h2>
+  <div id="summary" class="empty">아직 선택한 메뉴가 없어요.</div>
+  <div class="total"><span>총 수량</span><span id="total">0개</span></div>
+  <button type="button" class="action" id="confirm">주문 확인하기</button>
+  <button type="button" class="reset" id="reset">선택 초기화</button>
+  <div class="receipt" id="receipt" aria-live="polite"></div>
+</section>
+<footer>수량을 조절하고 주문 내용을 확인할 수 있는 홈파티용 페이지입니다.<br>현재 주문은 이 기기 화면에서만 확인되며 주최자에게 자동 전송되지는 않습니다.</footer>
+</main>
+<script>
+(function(){
+  const cards = Array.from(document.querySelectorAll('.menu-card'));
+  const summary = document.getElementById('summary');
+  const total = document.getElementById('total');
+  const receipt = document.getElementById('receipt');
+
+  function update(){
+    let count = 0;
+    const selected = [];
+    cards.forEach(card => {
+      const qtyEl = card.querySelector('.qty');
+      const qty = Number(qtyEl.textContent);
+      count += qty;
+      card.querySelector('.status').textContent = qty > 0 ? `선택 ${qty}개` : '미선택';
+      card.querySelector('.minus').disabled = qty === 0;
+      if(qty > 0) selected.push({name: card.dataset.name, qty});
+    });
+    summary.innerHTML = selected.length
+      ? selected.map(item => `<div class="summary-row"><span>${item.name}</span><strong>${item.qty}개</strong></div>`).join('')
+      : '<div class="empty">아직 선택한 메뉴가 없어요.</div>';
+    total.textContent = `${count}개`;
+  }
+
+  cards.forEach(card => {
+    card.querySelector('.plus').addEventListener('click', () => {
+      const el = card.querySelector('.qty');
+      el.textContent = Number(el.textContent) + 1;
+      receipt.style.display = 'none';
+      update();
+    });
+    card.querySelector('.minus').addEventListener('click', () => {
+      const el = card.querySelector('.qty');
+      el.textContent = Math.max(0, Number(el.textContent) - 1);
+      receipt.style.display = 'none';
+      update();
+    });
+  });
+
+  document.getElementById('confirm').addEventListener('click', () => {
+    const selected = cards.map(card => ({
+      name: card.dataset.name,
+      qty: Number(card.querySelector('.qty').textContent)
+    })).filter(item => item.qty > 0);
+
+    if(selected.length === 0){
+      alert('메뉴를 하나 이상 선택해 주세요.');
+      return;
+    }
+    const guest = document.getElementById('guest').value.trim() || '미입력';
+    const memo = document.getElementById('memo').value.trim();
+    const count = selected.reduce((sum, item) => sum + item.qty, 0);
+    receipt.textContent = `주문 내용 확인\n주문자: ${guest}\n${selected.map(item => `• ${item.name} ${item.qty}개`).join('\n')}\n총 수량: ${count}개${memo ? `\n요청사항: ${memo}` : ''}`;
+    receipt.style.display = 'block';
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    cards.forEach(card => card.querySelector('.qty').textContent = '0');
+    document.getElementById('guest').value = '';
+    document.getElementById('memo').value = '';
+    receipt.style.display = 'none';
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
